@@ -28,14 +28,15 @@ After winter storage, a typical restart checklist:
         snippet: "Manufacturer site for Suburban RV heating products.",
       },
       {
+        title: "Suburban RV Furnace Won't Ignite — Sail Switch Check",
+        url: "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+        channel: "RV Repair Club",
+        snippet: "Walkthrough of inducer, igniter, and sail switch checks on a Suburban SF-series furnace.",
+      },
+      {
         title: "iRV2 — furnace troubleshooting threads (demo)",
         url: "https://www.irv2.com/",
         snippet: "Owner forums discussing Suburban furnace ignition and sail switches.",
-      },
-      {
-        title: "Air Forums — RV furnace discussions (demo)",
-        url: "https://www.airforums.com/",
-        snippet: "Airstream / RV community furnace and LP heat topics.",
       },
     ],
   },

@@ -43,13 +43,16 @@ function renderInline(line: string, citations?: Citation[]): ReactNode[] {
       const cite = citations?.[n - 1];
       const href = cite ? safeHttpUrl(cite.url) : null;
       if (href) {
+        const tip = cite?.channel
+          ? `${cite.channel} · ${cite.title || `Source ${n}`}`
+          : cite?.title || `Source ${n}`;
         nodes.push(
           <a
             key={`c${i++}`}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            title={cite?.title || `Source ${n}`}
+            title={tip}
             style={{
               fontWeight: 700,
               color: "var(--brand-700)",
