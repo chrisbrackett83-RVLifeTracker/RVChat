@@ -10,6 +10,8 @@ export type Citation = {
   title: string;
   url: string;
   snippet?: string;
+  /** YouTube channel / uploader name when the source is a video. */
+  channel?: string;
 };
 
 export type ChatMessage = {
@@ -27,6 +29,8 @@ export type SearchHit = {
   url: string;
   snippet: string;
   score?: number;
+  /** YouTube channel / uploader name when available from search or oEmbed. */
+  channel?: string;
 };
 
 export type ProviderStatus = {

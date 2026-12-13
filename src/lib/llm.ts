@@ -34,10 +34,10 @@ function buildUserPrompt(
   history: ChatHistoryTurn[] = [],
 ): string {
   const sources = hits
-    .map(
-      (h, i) =>
-        `[${i + 1}] ${h.title}\nURL: ${h.url}\nSnippet: ${h.snippet.slice(0, 400)}`,
-    )
+    .map((h, i) => {
+      const channelLine = h.channel ? `\nChannel: ${h.channel}` : "";
+      return `[${i + 1}] ${h.title}${channelLine}\nURL: ${h.url}\nSnippet: ${h.snippet.slice(0, 400)}`;
+    })
     .join("\n\n");
 
   const historyBlock = formatHistory(history);
@@ -240,6 +240,7 @@ export async function generateAnswer(
       title: h.title,
       url,
       snippet: h.snippet.slice(0, 180),
+      ...(h.channel ? { channel: h.channel } : {}),
     });
   }
 

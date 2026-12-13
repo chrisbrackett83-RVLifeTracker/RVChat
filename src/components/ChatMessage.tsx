@@ -1,8 +1,9 @@
 "use client";
 
 import { displayCitations } from "@/lib/citations";
-import type { ChatMessage as Msg } from "@/lib/types";
+import type { ChatMessage as Msg, Citation } from "@/lib/types";
 import { safeHttpUrl } from "@/lib/urls";
+import { isYouTubeUrl } from "@/lib/youtube";
 import { SimpleMarkdown } from "./SimpleMarkdown";
 
 export function ChatMessageView({ message }: { message: Msg }) {
@@ -95,7 +96,7 @@ export function ChatMessageView({ message }: { message: Msg }) {
               padding: "0.85rem 0 0",
               borderTop: "1px solid var(--line)",
               display: "grid",
-              gap: "0.35rem",
+              gap: "0.45rem",
             }}
           >
             {usedCitations.map(({ index, citation: c }) => (
@@ -103,19 +104,67 @@ export function ChatMessageView({ message }: { message: Msg }) {
                 key={(safeHttpUrl(c.url) || c.url) + index}
                 style={{
                   fontSize: "0.84rem",
-                  lineHeight: 1.4,
+                  lineHeight: 1.45,
                   color: "var(--ink-soft)",
                 }}
               >
-                <span style={{ fontWeight: 650, color: "var(--pine)" }}>
-                  [{index}]
-                </span>{" "}
-                {c.title}
+                <SourceRow index={index} citation={c} />
               </li>
             ))}
           </ul>
         )}
       </div>
     </article>
+  );
+}
+
+function SourceRow({
+  index,
+  citation: c,
+}: {
+  index: number;
+  citation: Citation;
+}) {
+  const href = safeHttpUrl(c.url);
+  const youtube = isYouTubeUrl(c.url);
+
+  if (youtube && href) {
+    const channel = c.channel?.trim();
+    return (
+      <>
+        <span style={{ fontWeight: 650, color: "var(--pine)" }}>
+          [{index}]
+        </span>{" "}
+        {channel ? (
+          <>
+            <span style={{ fontWeight: 600, color: "var(--ink)" }}>
+              {channel}
+            </span>
+            <span aria-hidden="true"> · </span>
+          </>
+        ) : null}
+        <span>{c.title}</span>
+        <span aria-hidden="true"> · </span>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            color: "var(--brand-700)",
+            fontWeight: 600,
+            wordBreak: "break-all",
+          }}
+        >
+          {href.replace(/^https?:\/\//, "")}
+        </a>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <span style={{ fontWeight: 650, color: "var(--pine)" }}>[{index}]</span>{" "}
+      {c.title}
+    </>
   );
 }

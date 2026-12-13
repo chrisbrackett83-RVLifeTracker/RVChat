@@ -13,6 +13,7 @@ import { takeRateLimit } from "@/lib/rateLimit";
 import { rewriteQueryWithHistory } from "@/lib/rewrite";
 import { webSearch } from "@/lib/search";
 import type { ChatApiResponse, ChatHistoryTurn } from "@/lib/types";
+import { enrichYouTubeHits } from "@/lib/youtube";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -142,7 +143,9 @@ export async function POST(req: Request) {
     }
 
     const rawHits = await webSearch(rewrittenQuery);
-    const hits = rankAndCap(rawHits, getSearchLimit());
+    const ranked = rankAndCap(rawHits, getSearchLimit());
+    // Fill YouTube channel + clean title/URL before the LLM cites them
+    const hits = await enrichYouTubeHits(ranked);
     const { answer, citations } = await generateAnswer(
       message,
       rewrittenQuery,
