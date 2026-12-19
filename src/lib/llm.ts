@@ -9,6 +9,7 @@ Always interpret questions in an RV / camping / travel-trailer / motorhome conte
 (e.g. "suburban furnace" means Suburban RV furnace, not a residential home HVAC unit).
 Write concise, practical answers. Use ONLY the provided source URLs for citations—
 never invent links. Cite sources inline as [1], [2], etc. matching the numbered list.
+The app replaces those markers with the website name, or the YouTube channel and video name.
 When prior conversation is provided, treat the latest user message as a follow-up or
 clarification of that thread—do not ignore earlier details the user already gave.
 If sources are thin, say what is uncertain. Do not republish entire manuals.
@@ -48,7 +49,7 @@ RV-context search query used: ${rewritten}
 Sources (cite only these URLs, using matching [n] markers inline):
 ${sources || "(none)"}
 
-Write a helpful RV-focused answer with inline [n] citations only. Do not add a Sources list at the end.`;
+Write a helpful RV-focused answer with inline [n] citations only. Do not add a Sources list at the end. Do not write bare URLs in the answer body.`;
 }
 
 async function sleep(ms: number) {
