@@ -3,8 +3,12 @@
 import type { ReactNode } from "react";
 import type { Citation } from "@/lib/types";
 import { safeHttpUrl } from "@/lib/urls";
+import { InlineCitationIdentity } from "./CitationIdentity";
 
-/** Minimal inline markdown: **bold**, _italic_, and clickable [n] citation markers. */
+/**
+ * Minimal inline markdown: **bold**, _italic_, and Google-style source chips.
+ * Internal [n] markers from the model are replaced with the source name + link.
+ */
 export function SimpleMarkdown({
   text,
   citations,
@@ -42,36 +46,14 @@ function renderInline(line: string, citations?: Citation[]): ReactNode[] {
       const n = Number(token.slice(1, -1));
       const cite = citations?.[n - 1];
       const href = cite ? safeHttpUrl(cite.url) : null;
-      if (href) {
+      if (cite && href) {
+        const prev = nodes[nodes.length - 1];
+        if (typeof prev === "object" && prev !== null) nodes.push(" ");
         nodes.push(
-          <a
-            key={`c${i++}`}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={cite?.title || `Source ${n}`}
-            style={{
-              fontWeight: 700,
-              color: "var(--brand-700)",
-              textDecoration: "none",
-              padding: "0 0.12em",
-              borderRadius: "0.3em",
-              background: "var(--brand-100)",
-            }}
-          >
-            {token}
-          </a>,
-        );
-      } else {
-        nodes.push(
-          <span
-            key={`c${i++}`}
-            style={{ fontWeight: 650, color: "var(--pine)" }}
-          >
-            {token}
-          </span>,
+          <InlineCitationIdentity key={`c${i++}`} citation={cite} />,
         );
       }
+      // Drop unmatched [n] markers so the answer never shows footnote numbers.
     }
     last = m.index + token.length;
   }

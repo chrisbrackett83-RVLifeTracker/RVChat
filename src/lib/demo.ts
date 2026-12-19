@@ -20,7 +20,7 @@ After winter storage, a typical restart checklist:
 4. If it lights then shuts off, check the sail switch, sail switch tubing/obstructions, and exhaust/intake for wasp nests or winter covers left on.
 5. For wiring diagrams (e.g. SF-35), prefer the manufacturer service manual PDF rather than residential furnace pages.
 
-[1][2] Demo sources below are illustrative placeholders for UI testing.`,
+[1][2] Demo sources are illustrative placeholders for UI testing.`,
     citations: [
       {
         title: "Suburban RV Furnace — product / support (demo)",
@@ -28,14 +28,15 @@ After winter storage, a typical restart checklist:
         snippet: "Manufacturer site for Suburban RV heating products.",
       },
       {
+        title: "Suburban RV Furnace Won't Ignite — Sail Switch Check",
+        url: "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+        channel: "RV Repair Club",
+        snippet: "Walkthrough of inducer, igniter, and sail switch checks on a Suburban SF-series furnace.",
+      },
+      {
         title: "iRV2 — furnace troubleshooting threads (demo)",
         url: "https://www.irv2.com/",
         snippet: "Owner forums discussing Suburban furnace ignition and sail switches.",
-      },
-      {
-        title: "Air Forums — RV furnace discussions (demo)",
-        url: "https://www.airforums.com/",
-        snippet: "Airstream / RV community furnace and LP heat topics.",
       },
     ],
   },
@@ -51,7 +52,7 @@ If a Dometic fridge runs on AC but not LP, check first:
 
 A blank thermostat often means lost 12V to the control, a bad display, or a tripped fuse on the coach DC panel — not a residential Nest-style issue.
 
-Demo mode: sample citations only.`,
+[1][2] Demo mode: sample citations only.`,
     citations: [
       {
         title: "Dometic support (demo)",
@@ -71,7 +72,7 @@ Demo mode: sample citations only.`,
 
 If a slide won’t retract: verify coach battery voltage under load, check the slide controller/reset, inspect for binding or debris on the seals, and confirm the lock/override procedure in the Lippert manual for your mechanism (Schwintek vs rack-and-pinion differ).
 
-Demo citations for UI testing:`,
+[1][2] Demo citations for UI testing:`,
     citations: [
       {
         title: "Lippert / LCI support (demo)",
@@ -93,7 +94,7 @@ const FALLBACK: DemoPack = {
 
 Your question was rewritten toward RV / camping / full-time travel-trailer use. With real keys, My RV Assistant would: rewrite the query → call a web search API → prefer trusted RV domains (Suburban, Dometic, Lippert, iRV2, manuals, etc.) → draft an answer with real source links.
 
-Add \`GEMINI_API_KEY\` (or \`OPENAI_API_KEY\`) plus a search key (\`TAVILY_API_KEY\` / \`SEARCH_API_KEY\`, etc.) to \`.env.local\` and restart the server for live answers.`,
+Add \`GEMINI_API_KEY\` (or \`OPENAI_API_KEY\`) plus a search key (\`TAVILY_API_KEY\` / \`SEARCH_API_KEY\`, etc.) to \`.env.local\` and restart the server for live answers. [1][2]`,
   citations: [
     {
       title: "iRV2 forums (demo)",

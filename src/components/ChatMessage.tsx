@@ -3,6 +3,7 @@
 import { displayCitations } from "@/lib/citations";
 import type { ChatMessage as Msg } from "@/lib/types";
 import { safeHttpUrl } from "@/lib/urls";
+import { FooterCitationIdentity } from "./CitationIdentity";
 import { SimpleMarkdown } from "./SimpleMarkdown";
 
 export function ChatMessageView({ message }: { message: Msg }) {
@@ -95,22 +96,19 @@ export function ChatMessageView({ message }: { message: Msg }) {
               padding: "0.85rem 0 0",
               borderTop: "1px solid var(--line)",
               display: "grid",
-              gap: "0.35rem",
+              gap: "0.45rem",
             }}
           >
-            {usedCitations.map(({ index, citation: c }) => (
+            {usedCitations.map(({ citation: c }) => (
               <li
-                key={(safeHttpUrl(c.url) || c.url) + index}
+                key={safeHttpUrl(c.url) || c.url}
                 style={{
                   fontSize: "0.84rem",
-                  lineHeight: 1.4,
+                  lineHeight: 1.45,
                   color: "var(--ink-soft)",
                 }}
               >
-                <span style={{ fontWeight: 650, color: "var(--pine)" }}>
-                  [{index}]
-                </span>{" "}
-                {c.title}
+                <FooterCitationIdentity citation={c} />
               </li>
             ))}
           </ul>
@@ -119,3 +117,4 @@ export function ChatMessageView({ message }: { message: Msg }) {
     </article>
   );
 }
+

@@ -6,16 +6,23 @@ import { safeHttpUrl } from "./urls";
 const SEARCH_TIMEOUT_MS = 10_000;
 
 function mapHits(
-  rows: Array<{ title?: string; url?: string; snippet?: string }>,
+  rows: Array<{
+    title?: string;
+    url?: string;
+    snippet?: string;
+    channel?: string;
+  }>,
 ): SearchHit[] {
   return rows
     .map((r) => {
       const url = safeHttpUrl(r.url);
       if (!url) return null;
+      const channel = r.channel?.trim() || undefined;
       return {
         title: r.title || url,
         url,
         snippet: r.snippet || "",
+        ...(channel ? { channel } : {}),
       };
     })
     .filter((r): r is SearchHit => r !== null);
@@ -63,15 +70,33 @@ async function searchSerper(query: string, key: string, limit: number): Promise<
     throw new Error(`Serper search failed (${res.status})`);
   }
   const data = (await res.json()) as {
-    organic?: Array<{ title?: string; link?: string; snippet?: string }>;
+    organic?: Array<{
+      title?: string;
+      link?: string;
+      snippet?: string;
+      sitelinks?: Array<{ title?: string }>;
+    }>;
+    videos?: Array<{
+      title?: string;
+      link?: string;
+      snippet?: string;
+      channel?: string;
+      channelTitle?: string;
+    }>;
   };
-  return mapHits(
-    (data.organic ?? []).map((r) => ({
-      title: r.title,
-      url: r.link,
-      snippet: r.snippet,
-    })),
-  );
+  const organic = (data.organic ?? []).map((r) => ({
+    title: r.title,
+    url: r.link,
+    snippet: r.snippet,
+  }));
+  // Serper may also return a videos block with explicit channel names
+  const videos = (data.videos ?? []).map((r) => ({
+    title: r.title,
+    url: r.link,
+    snippet: r.snippet,
+    channel: r.channelTitle || r.channel,
+  }));
+  return mapHits([...organic, ...videos]);
 }
 
 async function searchBing(query: string, key: string, limit: number): Promise<SearchHit[]> {
