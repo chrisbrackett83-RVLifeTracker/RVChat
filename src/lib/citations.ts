@@ -81,21 +81,17 @@ export function citationSiteName(url: string): string {
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
-/** Human-readable URL without scheme, for compact citation lines. */
-export function citationLinkText(url: string): string {
+/** Favicon for a citation host. Google’s icon endpoint is reliable enough for UI. */
+export function citationFaviconUrl(url: string): string | null {
   const href = safeHttpUrl(url);
-  if (!href) return url;
-  try {
-    const u = new URL(href);
-    const host = u.hostname.replace(/^www\./, "");
-    const path = `${u.pathname === "/" ? "" : u.pathname}${u.search}`.replace(
-      /\/$/,
-      "",
-    );
-    return `${host}${path}`;
-  } catch {
-    return href.replace(/^https?:\/\//, "");
-  }
+  if (!href) return null;
+  const host = citationSiteLabel(url);
+  if (!host || host.includes("/") || host.includes(" ")) return null;
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`;
+}
+
+function looksLikeUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value.trim());
 }
 
 function shortenTitle(title: string, max = INLINE_TITLE_MAX): string {
@@ -114,6 +110,10 @@ export type CitationView = {
   /** Full title for the footer. */
   title: string;
   href: string | null;
+  /** Hostname shown in place of the full URL (mygrandrv.com). */
+  siteHost: string;
+  /** Site favicon URL, when a host can be derived. */
+  faviconUrl: string | null;
   snippet?: string;
 };
 
@@ -122,7 +122,10 @@ export function citationView(citation: Citation): CitationView {
   const href = safeHttpUrl(citation.url);
   const youtube = isYouTubeUrl(citation.url);
   const channel = youtube ? citation.channel?.trim() || undefined : undefined;
-  const title = citation.title?.trim() || citation.url;
+  const siteHost = citationSiteLabel(citation.url);
+  const rawTitle = citation.title?.trim() || "";
+  const title =
+    rawTitle && !looksLikeUrl(rawTitle) ? rawTitle : siteHost || rawTitle || "Source";
   const siteName = youtube ? channel || "YouTube" : citationSiteName(citation.url);
 
   return {
@@ -132,6 +135,8 @@ export function citationView(citation: Citation): CitationView {
     shortLabel: youtube ? shortenTitle(title) : siteName,
     title,
     href,
+    siteHost,
+    faviconUrl: citationFaviconUrl(citation.url),
     snippet: citation.snippet?.trim() || undefined,
   };
 }

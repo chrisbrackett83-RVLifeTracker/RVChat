@@ -20,7 +20,7 @@ After winter storage, a typical restart checklist:
 4. If it lights then shuts off, check the sail switch, sail switch tubing/obstructions, and exhaust/intake for wasp nests or winter covers left on.
 5. For wiring diagrams (e.g. SF-35), prefer the manufacturer service manual PDF rather than residential furnace pages.
 
-[1][2] Demo sources are illustrative placeholders for UI testing.`,
+[1][2][3] Demo sources are illustrative placeholders for UI testing.`,
     citations: [
       {
         title: "Suburban RV Furnace — product / support (demo)",
@@ -35,7 +35,7 @@ After winter storage, a typical restart checklist:
       },
       {
         title: "iRV2 — furnace troubleshooting threads (demo)",
-        url: "https://www.irv2.com/",
+        url: "https://www.irv2.com/forums/f258/suburban-furnace-wont-ignite-after-storage-1234567.html",
         snippet: "Owner forums discussing Suburban furnace ignition and sail switches.",
       },
     ],
