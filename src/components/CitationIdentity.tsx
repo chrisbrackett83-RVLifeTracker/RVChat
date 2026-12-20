@@ -5,7 +5,9 @@ import { citationView } from "@/lib/citations";
 import type { Citation } from "@/lib/types";
 
 const chipStyle: CSSProperties = {
-  display: "inline",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "0.3em",
   padding: "0.08em 0.4em",
   borderRadius: "0.4em",
   background: "var(--brand-100)",
@@ -16,6 +18,7 @@ const chipStyle: CSSProperties = {
   textDecoration: "none",
   boxDecorationBreak: "clone",
   WebkitBoxDecorationBreak: "clone",
+  verticalAlign: "baseline",
 };
 
 const footerLinkStyle: CSSProperties = {
@@ -75,18 +78,25 @@ function SiteHostLink({
 }
 
 /**
- * Answer-line citation, Google-style:
- * websites show the site name; videos show channel · video name.
- * The chip itself is the link. No footnote numbers.
+ * Answer-line citation:
+ * websites show favicon + hostname (mygrandrv.com); videos keep channel · video name.
+ * The chip itself is the link. No footnote numbers and no full URL.
  */
 export function InlineCitationIdentity({ citation }: { citation: Citation }) {
   const id = citationView(citation);
+  const host = id.siteHost || id.siteName;
   const label = id.youtube
     ? [id.channel, id.shortLabel].filter(Boolean).join(" · ")
-    : id.siteName;
+    : host;
+  const favicon = !id.youtube && id.faviconUrl ? <SiteFavicon src={id.faviconUrl} /> : null;
 
   if (!id.href) {
-    return <span style={chipStyle}>{label}</span>;
+    return (
+      <span style={chipStyle}>
+        {favicon}
+        {label}
+      </span>
+    );
   }
 
   return (
@@ -97,13 +107,14 @@ export function InlineCitationIdentity({ citation }: { citation: Citation }) {
       title={id.youtube ? `${id.siteName} · ${id.title}` : id.title}
       style={chipStyle}
     >
+      {favicon}
       {label}
     </a>
   );
 }
 
 /**
- * Footer: site or channel, full title, hostname (not the long URL), snippet.
+ * Footer: site or channel, full title, favicon immediately beside the hostname, snippet.
  */
 export function FooterCitationIdentity({ citation }: { citation: Citation }) {
   const id = citationView(citation);
