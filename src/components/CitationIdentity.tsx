@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { citationView } from "@/lib/citations";
 import type { Citation } from "@/lib/types";
 
@@ -21,8 +21,58 @@ const chipStyle: CSSProperties = {
 const footerLinkStyle: CSSProperties = {
   color: "var(--brand-700)",
   fontWeight: 600,
-  wordBreak: "break-all",
+  textDecoration: "none",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "0.3em",
+  verticalAlign: "baseline",
 };
+
+function SiteFavicon({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={14}
+      height={14}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      style={{
+        width: "0.9em",
+        height: "0.9em",
+        borderRadius: "0.15em",
+        flexShrink: 0,
+      }}
+    />
+  );
+}
+
+/** Clickable site host (mygrandrv.com) plus favicon when the icon loads. */
+function SiteHostLink({
+  href,
+  host,
+  faviconUrl,
+}: {
+  href: string;
+  host: string;
+  faviconUrl: string | null;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={host}
+      style={footerLinkStyle}
+    >
+      {faviconUrl ? <SiteFavicon src={faviconUrl} /> : null}
+      {host}
+    </a>
+  );
+}
 
 /**
  * Answer-line citation, Google-style:
@@ -53,11 +103,13 @@ export function InlineCitationIdentity({ citation }: { citation: Citation }) {
 }
 
 /**
- * Footer: finer source details (full title, full URL, snippet;
- * channel when the source is a video).
+ * Footer: site or channel, full title, hostname (not the long URL), snippet.
  */
 export function FooterCitationIdentity({ citation }: { citation: Citation }) {
   const id = citationView(citation);
+  const host = id.siteHost || id.title;
+  const titleRepeatsHost = id.title.toLowerCase() === host.toLowerCase();
+
   return (
     <span
       style={{
@@ -67,19 +119,21 @@ export function FooterCitationIdentity({ citation }: { citation: Citation }) {
       }}
     >
       <span style={{ fontWeight: 650, color: "var(--ink)" }}>{id.siteName}</span>
-      <span aria-hidden="true"> · </span>
-      <span>{id.title}</span>
+      {titleRepeatsHost ? null : (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span>{id.title}</span>
+        </>
+      )}
       {id.href ? (
         <>
           <span aria-hidden="true"> · </span>
-          <a
-            href={id.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={footerLinkStyle}
-          >
-            {id.href}
-          </a>
+          <SiteHostLink href={id.href} host={host} faviconUrl={id.faviconUrl} />
+        </>
+      ) : titleRepeatsHost ? (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span>{id.title}</span>
         </>
       ) : null}
       {id.snippet ? (
